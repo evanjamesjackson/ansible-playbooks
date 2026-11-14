@@ -17,20 +17,3 @@
       WG_HOST: "{{ vpn_domain_name }}"
     volumes:
       - wireguard-data:/etc/wireguard
-
-- name: Open Wireguard (UDP) port in UFW
-  become: true
-  community.general.ufw:
-    port: "{{ wireguard_port }}"
-    proto: udp
-    rule: allow
-
-- name: Open Wireguard GUI port in UFW
-  become: true
-  community.general.ufw:
-    port: "{{ wireguard_webui_port }}"
-    proto: tcp
-    rule: allow
-    direction: in
-    src: "{{ item }}"
-  loop: "{{ local_subnets }}"

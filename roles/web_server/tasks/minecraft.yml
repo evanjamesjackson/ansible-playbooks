@@ -46,17 +46,4 @@
     project_src: "{{ item.value.directory }}"
     pull: always
 
-- name: Open Java port
-  become: yes
-  community.general.ufw:
-    port: "{{ item.value.java_port }}"
-    proto: tcp
-    rule: allow
-
-- name: Open Bedrock port
-  become: yes
-  community.general.ufw:
-    port: "{{ item.value.bedrock_port }}"
-    proto: udp
-    rule: allow
 # TODO backups

@@ -90,17 +90,3 @@
       - nginx-acme:/etc/acme.sh
     env:
       NGINX_PROXY_CONTAINER: nginx-proxy
-
-- name: Open port 80 for HTTP traffic in UFW
-  become: true
-  community.general.ufw:
-    port: http
-    proto: tcp
-    rule: allow
-
-- name: Open port 443 for HTTPS traffic in UFW
-  become: true
-  community.general.ufw:
-    port: https
-    proto: tcp
-    rule: allow

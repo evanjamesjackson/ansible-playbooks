@@ -30,13 +30,3 @@
         networks:
           - name: "{{ calibre_network }}"
           - name: "{{ nginx_network }}"
-
-    - name: Open Calibre web port in UFW
-      become: true
-      community.general.ufw:
-        port: "{{ calibre_web_port }}"
-        proto: tcp
-        rule: allow
-        direction: in
-        src: "{{ item }}"
-      loop: "{{ local_subnets }}"
