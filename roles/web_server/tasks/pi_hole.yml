@@ -2,11 +2,28 @@
   community.docker.docker_image_pull:
     name: mpgirro/pihole-unbound
 
+- name: Create Pi-hole unbound config directory
+  become: true
+  ansible.builtin.file:
+    path: /etc/pihole-unbound
+    state: directory
+    mode: "0755"
+
+- name: Configure unbound to forward over DNS-over-TLS
+  become: true
+  ansible.builtin.copy:
+    src: unbound-forward-dot.conf
+    dest: /etc/pihole-unbound/forward-dot.conf
+    mode: "0644"
+  register: pi_hole_unbound_conf
+
 - name: Start Pi-hole Docker container
   community.docker.docker_container:
     name: pi-hole
     image: mpgirro/pihole-unbound
     restart_policy: unless-stopped
+    # unbound only reads its config at startup
+    restart: "{{ pi_hole_unbound_conf.changed }}"
     ports:
       - "{{ pi_hole_web_port }}:{{ pi_hole_web_port }}/tcp"
       # Bind DNS to the LAN IP only so it doesn't conflict with the host's local resolver
@@ -19,35 +36,8 @@
       FTLCONF_webserver_port: "{{ pi_hole_web_port }}"
       # LAN clients arrive from outside the Docker bridge network, so default "LOCAL" mode would ignore them
       FTLCONF_dns_listeningMode: "ALL"
+      # Use the bundled unbound (which forwards over DNS-over-TLS) instead of Pi-hole's 8.8.8.8 default
+      FTLCONF_dns_upstreams: "127.0.0.1#5335"
     volumes:
       - pihole-config:/etc/pihole
-
-- name: Open Pi-hole web UI port in UFW
-  become: true
-  community.general.ufw:
-    rule: allow
-    direction: in
-    port: "{{ pi_hole_web_port }}"
-    proto: tcp
-    src: "{{ item }}"
-  loop: "{{ local_subnets }}"
-
-- name: Open DNS port (TCP) in UFW
-  become: true
-  community.general.ufw:
-    rule: allow
-    direction: in
-    port: "53"
-    proto: tcp
-    src: "{{ item }}"
-  loop: "{{ local_subnets }}"
-
-- name: Open DNS port (UDP) in UFW
-  become: true
-  community.general.ufw:
-    rule: allow
-    direction: in
-    port: "53"
-    proto: udp
-    src: "{{ item }}"
-  loop: "{{ local_subnets }}"
+      - /etc/pihole-unbound/forward-dot.conf:/etc/unbound/unbound.conf.d/forward-dot.conf:ro
