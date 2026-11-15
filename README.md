@@ -16,6 +16,7 @@
       dynamic_dns_password: DYNAMIC-DNS-SERVICE-PASSWORD-HERE
       plex_claim: Plex claim code (https://account.plex.tv/claim)
       hardcover_api_token: Hardcover API token (https://hardcover.app/account/api)
+      pi_hole_web_password: Pi-hole web admin password
       ```
 
 1. Get a Wireguard configuration file from your VPN provider and place it at `roles/web/files/wg0.conf`.

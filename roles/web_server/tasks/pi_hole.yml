@@ -2,42 +2,24 @@
   community.docker.docker_image_pull:
     name: mpgirro/pihole-unbound
 
-- name: Create Pi-hole unbound config directory
-  become: true
-  ansible.builtin.file:
-    path: /etc/pihole-unbound
-    state: directory
-    mode: "0755"
-
-- name: Configure unbound to forward over DNS-over-TLS
-  become: true
-  ansible.builtin.copy:
-    src: unbound-forward-dot.conf
-    dest: /etc/pihole-unbound/forward-dot.conf
-    mode: "0644"
-  register: pi_hole_unbound_conf
-
 - name: Start Pi-hole Docker container
   community.docker.docker_container:
     name: pi-hole
     image: mpgirro/pihole-unbound
+    hostname: pi-hole
     restart_policy: unless-stopped
-    # unbound only reads its config at startup
-    restart: "{{ pi_hole_unbound_conf.changed }}"
     ports:
-      - "{{ pi_hole_web_port }}:{{ pi_hole_web_port }}/tcp"
       # Bind DNS to the LAN IP only so it doesn't conflict with the host's local resolver
       - "{{ ansible_default_ipv4.address }}:53:53/tcp"
       - "{{ ansible_default_ipv4.address }}:53:53/udp"
+      - "{{ pi_hole_web_port }}:{{ pi_hole_web_port }}/tcp"
     env:
       TZ: "{{ timezone }}"
-      # Web admin
-      FTLCONF_webserver_api_password: "pihole"
-      FTLCONF_webserver_port: "{{ pi_hole_web_port }}"
-      # LAN clients arrive from outside the Docker bridge network, so default "LOCAL" mode would ignore them
-      FTLCONF_dns_listeningMode: "ALL"
-      # Use the bundled unbound (which forwards over DNS-over-TLS) instead of Pi-hole's 8.8.8.8 default
+      FTLCONF_webserver_api_password: "{{ pi_hole_web_password }}"
       FTLCONF_dns_upstreams: "127.0.0.1#5335"
+      FTLCONF_dns_dnssec: "true"
+      FTLCONF_dns_listeningMode: "single"
+      FTLCONF_webserver_port: "{{ pi_hole_web_port }}"
     volumes:
       - pihole-config:/etc/pihole
-      - /etc/pihole-unbound/forward-dot.conf:/etc/unbound/unbound.conf.d/forward-dot.conf:ro
+      - pihole-dnsmasq:/etc/dnsmasq.d
