@@ -63,6 +63,10 @@
     pull: always
     image: nginxproxy/nginx-proxy:1.7
     restart_policy: "always"
+    env:
+      # Mitigation for nginx HTTP/2 RCEs CVE-2026-123633 and CVE-2026-123007 (fixed in nginx 1.30.7 / 1.31.9).
+      # Re-enable once nginx-proxy ships a patched nginx.
+      ENABLE_HTTP2: "false"
     networks:
       - name: "{{ nginx_network }}"
     ports:
