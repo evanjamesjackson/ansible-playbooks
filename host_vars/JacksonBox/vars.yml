@@ -83,7 +83,6 @@ nextcloud_data_dir: "/hdd/nextcloud/app/data"
 # Media
 media_data_dir: "/hdd/home-theater"
 home_theater_repo_dest: "{{ home_directory }}/home-theater"
-plex_port: "32400"
 sonarr_port: "8989"
 radarr_port: "7878"
 prowlarr_port: "9696"

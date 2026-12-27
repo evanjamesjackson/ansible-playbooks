@@ -16,7 +16,6 @@
       PUID="{{ service_users.media.uid }}"
       PGID="{{ service_users.media.gid }}"
       MEDIA_ROOT="{{ media_data_dir }}"
-      PLEX_PORT="{{ plex_port }}"
       SONARR_PORT="{{ sonarr_port }}"
       RADARR_PORT="{{ radarr_port }}"
       BAZARR_PORT="{{ bazarr_port }}"
@@ -37,10 +36,19 @@
     force: true
     mode: 0755
 
+- name: Open Plex port in UFW as it runs in host network mode
+  become: true
+  community.general.ufw:
+    rule: allow
+    direction: in
+    port: "32400"
+    proto: tcp
+    src: "{{ item }}"
+  loop: "{{ local_subnets }}"
+
 - name: Start services via Docker Compose
   community.docker.docker_compose_v2:
     project_src: "{{ home_theater_repo_dest }}"
     project_name: "home-theater"
     pull: always
-
 # TODO backups
