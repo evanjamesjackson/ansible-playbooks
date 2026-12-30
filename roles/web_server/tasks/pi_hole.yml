@@ -6,6 +6,7 @@
   community.docker.docker_container:
     name: pi-hole
     image: mpgirro/pihole-unbound
+    pull: always
     hostname: pi-hole
     restart_policy: unless-stopped
     ports:
