@@ -12,7 +12,7 @@
     dest: "{{ backups_repo_dest }}/.env"
     force: true
     content: |
-      FILEN_BACKUPS_PATH="{{ filen_backups_path }}"
+      BACKUPS_PATH="{{ backups_path }}"
       HOME_DIRECTORY="{{ home_directory }}"
     owner: "{{ username }}"
     group: "{{ username }}"

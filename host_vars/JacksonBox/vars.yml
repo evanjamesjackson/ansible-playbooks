@@ -12,11 +12,6 @@ user_shell: "/usr/bin/fish"
 dotfiles_branch: server
 
 # .deb packages
-debs:
-  filen:
-    url: "http://cdn.filen.io/@filen/desktop/release/latest/Filen_linux_amd64.deb"
-    filename: "/tmp/filen.deb"
-    package: filen
 
 # No-login users for owning services
 service_users:
@@ -111,4 +106,4 @@ pi_hole_web_port: "82"
 
 # Backups
 backups_repo_dest: "{{ home_directory }}/backups"
-filen_backups_path: "Backups/{{ hostname }}"
+backups_path: "Backups/{{ hostname }}"
