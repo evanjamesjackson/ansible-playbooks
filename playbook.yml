@@ -38,11 +38,6 @@
 #   roles:
 #     - pi_hole
 
-- name: Steam Decks
-  hosts: steam_decks
-  roles:
-    - steam_deck
-
 - name: Devices running Folding@home
   hosts: folding
   roles:

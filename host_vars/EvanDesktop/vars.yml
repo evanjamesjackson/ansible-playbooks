@@ -30,6 +30,11 @@ debs:
     url: "https://github.com/UnnoTed/wireguird/releases/download/v1.1.0/wireguird_amd64.deb"
     filename: "/tmp/wireguird.deb"
     package: "wireguird"
+  # Also adds MEGA's APT repository, which keeps it updated
+  megasync:
+    url: "https://mega.nz/linux/repo/xUbuntu_{{ ansible_distribution_version }}/amd64/megasync-xUbuntu_{{ ansible_distribution_version }}_amd64.deb"
+    filename: "/tmp/megasync.deb"
+    package: "megasync"
   # TODO protonvpn and drive
 
 # Flatpaks
@@ -47,6 +52,22 @@ flatpaks:
 
 # Autostart
 autostart_configs:
+  megasync:
+    filename: "megasync.desktop"
+    script: |
+      [Desktop Entry]
+      Type=Application
+      Version=1.0
+      GenericName=File Synchronizer
+      Name=MEGAsync
+      Comment=Easy automated syncing between your computers and your MEGA cloud drive.
+      TryExec=megasync
+      Exec=megasync
+      Icon=mega
+      Terminal=false
+      Categories=Network;System;
+      StartupNotify=false
+      X-GNOME-Autostart-Delay=60
   sunshine:
     filename: "dev.lizardbyte.app.Sunshine.desktop"
     script: |

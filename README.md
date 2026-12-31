@@ -29,8 +29,13 @@ Use `ansible-playbook -K --ask-vault-pass playbook.yml` to run the playbook. Use
 
 ## Post-run notes
 
+### EvanDesktop
+
+- Open MEGAsync, sign in and choose which folders to sync.
+
 ### JacksonBox
 
+- Log in to MEGA so that backups can be uploaded: run `cd ~/backups && docker compose run --build --rm backups mega-cmd`, enter `login <email>` and follow the prompts, then enter `quit`.
 - When first configuring Plex, do the following:
   1.  Run `ssh -L 32400:localhost:32400 <web server SSH alias>` to open a tunnel from the server to your machine
   1.  Go to http://localhost:32400/web in a browser and sign in to Plex, and complete the given steps.
